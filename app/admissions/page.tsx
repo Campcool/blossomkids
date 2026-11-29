@@ -1,12 +1,12 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { SectionNav } from "@/components/section-nav";
-import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 import { VisitForm } from "@/components/visit-form";
 import { site } from "@/lib/site-data";
 
-export const metadata: Metadata = { title: "招生資訊與預約參觀", description: "華兒園招生年齡、流程、收費、補助、退費與預約參觀表單。" };
+export const metadata = pageMetadata("/admissions", "三重幼兒園招生・預約參觀", "三重華兒園招生參觀資訊：年齡、入園流程、費用確認、補助與退費說明。先整理參觀需求，再以 LINE 或電話向園方確認名額與時間。");
 
 export default function AdmissionsPage() {
   return (
@@ -47,6 +47,7 @@ export default function AdmissionsPage() {
               <div className="fee-card-head"><span>115 學年度資料狀態</span><StatusBadge>正式版本確認中</StatusBadge></div>
               <strong>以現場詢問為主</strong>
               <p>園方已提供暫行收費資料，但部分合計仍需確認。為避免家長依未定金額安排預算，網站暫不刊登精確數字；實際金額請以現場詢問及園方最新正式文件為準。</p>
+              <div className="family-fee-actions"><a className="text-link" href="#visit-form">整理費用與參觀問題</a><a className="text-link" href={site.phoneHref}>直接致電確認費用</a></div>
               <dl><div><dt>學期收費</dt><dd>學費</dd></div><div><dt>每月收費</dt><dd>雜費</dd></div><div><dt>代辦項目</dt><dd>材料・活動・午餐・點心</dd></div><div><dt>入學用品</dt><dd>依班別與實際需求</dd></div><div><dt>延托／課後照顧</dt><dd>另向園方確認</dd></div><div><dt>退費辦法</dt><dd>依正式公告辦理</dd></div></dl>
             </div>
           </div>

@@ -50,10 +50,20 @@ jobs:
         run: npx next build
       - name: Full test suite
         run: npm test
+      - name: Check search metadata in the published artifact
+        run: node scripts/check-search.mjs out
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Check responsive pages and visit flow
         run: npm run test:browser
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-evidence-${{ github.run_id }}
+          path: outputs/editorial
+          retention-days: 14
+          if-no-files-found: ignore
 
   live-probe:
     if: github.event_name == 'workflow_dispatch'

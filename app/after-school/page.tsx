@@ -1,10 +1,12 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { SectionNav } from "@/components/section-nav";
-import type { Metadata } from "next";
+import { visitHref } from "@/lib/visit-services";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 
-export const metadata: Metadata = { title: "安親課後照顧", description: "華兒園安親班與課後照顧的接送、作業、活動、供餐與寒暑假服務欄位。" };
+export const metadata = pageMetadata("/after-school", "三重安親班・國小課後照顧", "了解三重華兒園國小課後照顧的接送、作業、餐點與活動安排。服務年級、時間與費用請先來電確認，再安排參觀。");
 
 const serviceItems = [
   ["安心交接", "接送學校、方式、點名與未到班通知，逐項說明。"],
@@ -16,7 +18,7 @@ const serviceItems = [
 export default function AfterSchoolPage() {
   return (
     <>
-      <PageHero eyebrow="AFTER SCHOOL · ELEMENTARY" title="放學有人接｜課後有人陪" description="從放學接送、點名，到作業、點心、活動和接回時間，每一步都說清楚。" note="正式立案名稱、招收年級與服務內容，將依園方證照確認。" />
+      <PageHero eyebrow="AFTER SCHOOL · ELEMENTARY" title="放學有人接｜課後有人陪" description="從放學接送、點名，到作業、點心、活動和接回時間，每一步都說清楚。" note="正式立案名稱、招收年級與服務內容，將依園方證照確認。" action={{ href: visitHref("after-school"), label: "整理參觀需求" }} />
       <SectionNav items={[{ href: "#care", label: "照顧重點" }, { href: "#after-rhythm", label: "課後節奏" }, { href: "#programs", label: "服務內容" }, { href: "#handoff", label: "接送交接" }]} />
       <div id="page-content">
         <section className="section after-priorities toy-section toy-stair" id="care">
@@ -60,6 +62,9 @@ export default function AfterSchoolPage() {
             <div><p className="eyebrow">SAFETY HANDOFF</p><h2>交接有流程<br />接送更安心</h2><p>公開接送方式、點名通知、代理接送人與最晚接回時間。</p></div>
             <dl className="public-preview"><div><dt>專用車輛</dt><dd>公開索引顯示 0 輛</dd></div><div><dt>接送學校</dt><dd><StatusBadge /></dd></div><div><dt>點名通知</dt><dd><StatusBadge /></dd></div><div><dt>最晚接回</dt><dd><StatusBadge /></dd></div></dl>
           </div>
+        </section>
+        <section className="section family-next-step" aria-label="下一步">
+          <div className="container"><h2>帶著問題，和園方聊聊</h2><p>先確認孩子的班別、可配合時段與最新費用，再一起安排參觀。</p><Link className="button" href={visitHref("after-school")}>整理這項服務的參觀需求</Link><Link className="text-link" href="/admissions#fees">先看費用確認事項</Link></div>
         </section>
       </div>
     </>

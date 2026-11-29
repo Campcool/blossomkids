@@ -1,9 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { visitHref } from "@/lib/visit-services";
 import Link from "next/link";
 import { site } from "@/lib/site-data";
 import { PlayfulPageMap } from "@/components/playful-page-map";
 import { ContactIcon } from "@/components/contact-icon";
 
 export function SiteHeader() {
+  const path = usePathname();
+  const parentPage = path === "/parents";
+  const href = parentPage ? "/parents#communication" : visitHref(path === "/preschool" ? "preschool" : path === "/after-school" ? "after-school" : undefined);
   return (
     <>
       <div className="utility-bar">
@@ -31,7 +38,7 @@ export function SiteHeader() {
               <span className="header-action-copy"><small>招生專線</small><strong>2976-1536</strong></span>
             </a>
             <a className="header-contact header-line" href={site.lineHref} target="_blank" rel="noreferrer" aria-label="加入華兒園園長 LINE"><ContactIcon type="line" /></a>
-            <Link className="button button-small header-cta" href="/admissions#visit-form"><ContactIcon type="visit" />預約參觀</Link>
+            <Link className="button button-small header-cta" href={href}><ContactIcon type="visit" />{parentPage ? "聯絡園方" : "預約參觀"}</Link>
           </div>
 
         </div>

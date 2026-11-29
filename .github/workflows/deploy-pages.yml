@@ -42,10 +42,20 @@ jobs:
       # 測試排在 build 之後：斷言讀的是 out/，也就是下一步要上傳的那份產物。
       - name: Test the artifact that is about to ship
         run: npm test
+      - name: Check search metadata in the published artifact
+        run: node scripts/check-search.mjs out
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Check responsive pages and visit flow
         run: npm run test:browser
+      - name: Preserve browser evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-evidence-${{ github.run_id }}
+          path: outputs/editorial
+          retention-days: 14
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { LearningThemes } from "@/components/learning-themes";
 import { SectionNav } from "@/components/section-nav";
-import type { Metadata } from "next";
 import Image from "next/image";
+import { visitHref } from "@/lib/visit-services";
+import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { StatusBadge } from "@/components/status-badge";
 
-export const metadata: Metadata = { title: "幼兒園課程", description: "華兒園幼幼班、小班、中班與大班課程、作息、餐點及學習紀錄欄位。" };
+export const metadata = pageMetadata("/preschool", "三重幼兒園課程・幼幼班至大班", "華兒園位於新北市三重區，整理幼幼班、小班、中班與大班的學習重點、一日作息與餐點資訊。查看課程與生活安排，再預約到園參觀。");
 
 const ageGroups = [
   {
@@ -60,7 +62,7 @@ const schedule = [
 export default function PreschoolPage() {
   return (
     <>
-      <PageHero eyebrow="PRESCHOOL · 2–6" title="好好玩｜慢慢長" description="幼幼班到大班：班別、學習重點、正式一日作息與餐點資訊，都在這裡。" note="活動時間會依幼童學習興趣微調；餐點與午休維持固定照顧節奏。" />
+      <PageHero eyebrow="PRESCHOOL · 2–6" title="好好玩｜慢慢長" description="幼幼班到大班：班別、學習重點、正式一日作息與餐點資訊，都在這裡。" note="活動時間會依幼童學習興趣微調；餐點與午休維持固定照顧節奏。" action={{ href: visitHref("preschool"), label: "整理參觀需求" }} />
       <SectionNav items={[{ href: "#age-groups", label: "班別與年齡" }, { href: "#learning", label: "學習重點" }, { href: "#daily-rhythm", label: "一日作息" }, { href: "#meal-care", label: "餐點照顧" }]} />
       <div id="page-content">
         <section className="section age-section toy-section toy-pink" id="age-groups">
@@ -146,6 +148,9 @@ export default function PreschoolPage() {
               <div><b>餐具</b><p>園方提供的不鏽鋼餐具組，方便清潔與日常使用。</p></div>
             </div>
           </div>
+        </section>
+        <section className="section family-next-step" aria-label="下一步">
+          <div className="container"><h2>帶著問題，和園方聊聊</h2><p>先確認孩子的班別、可配合時段與最新費用，再一起安排參觀。</p><Link className="button" href={visitHref("preschool")}>整理這項服務的參觀需求</Link><Link className="text-link" href="/admissions#fees">先看費用確認事項</Link></div>
         </section>
       </div>
     </>
