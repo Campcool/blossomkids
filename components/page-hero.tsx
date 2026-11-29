@@ -7,9 +7,10 @@ type PageHeroProps = {
   title: string;
   description: string;
   note?: string;
+  action?: { href: string; label: string };
 };
 
-export function PageHero({ eyebrow, title, description, note }: PageHeroProps) {
+export function PageHero({ eyebrow, title, description, note, action }: PageHeroProps) {
   const titleLines = title.split("｜");
 
   return (
@@ -20,7 +21,7 @@ export function PageHero({ eyebrow, title, description, note }: PageHeroProps) {
           <h1>{titleLines.map((line) => <span className="slogan-line" key={line}>{line}</span>)}</h1>
           <SentenceText className="page-lead" text={description} />
           <div className="button-row">
-            <Link className="button" href="/admissions#visit-form">預約參觀</Link>
+            <Link className="button" href={action?.href ?? "/admissions#visit-form"}>{action?.label ?? "預約參觀"}</Link>
             <a className="text-link" href="#page-content">直接看重點 <span aria-hidden="true">↓</span></a>
           </div>
         </div>

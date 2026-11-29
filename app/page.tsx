@@ -17,6 +17,9 @@ const paths = [
     text: "從幼幼班到大班。課程、作息、餐點與入學資訊，一次看懂。",
     href: "/preschool",
     color: "sage",
+    labelText: "幼幼班・小班・中班・大班",
+    image: "pink-tower",
+    action: "了解幼兒園",
   },
   {
     number: "02",
@@ -25,13 +28,21 @@ const paths = [
     text: "接送、作業、點心、活動與寒暑假安排。重要資訊一次說清楚。",
     href: "/after-school",
     color: "clay",
+    labelText: "國小階段的放學時光",
+    image: "brown-stair",
+    action: "了解安親課後",
+  },
+  {
+    number: "03", label: "FOR FAMILIES", title: "我是家長",
+    text: "找餐點、學期消息與常用文件。未公開的資料，可直接向園方索取。",
+    href: "/parents", color: "paper", labelText: "在園家庭常用資訊", image: "jigsaw", action: "前往家長專區",
   },
 ];
 
 const parentQuestions = [
   { number: "01", label: "日程", title: "一天怎麼過？", text: "從入園、探索、用餐、午休到離園，依時間看完整作息。", href: "/preschool#daily-rhythm" },
   { number: "02", label: "環境", title: "安全怎麼做？", text: "教室動線、門禁、消防與緊急處理，都列出查核重點。", href: "/campus#safety" },
-  { number: "03", label: "費用", title: "費用包含什麼？", text: "註冊、月費、代辦、補助與退費方式，逐項整理。", href: "/admissions#fees" },
+  { number: "03", label: "費用", title: "費用包含什麼？", text: "先看計費項目；正式金額與適用補助，向園方逐項確認。", href: "/admissions#fees" },
 ];
 
 const homeSchedule = [
@@ -44,10 +55,10 @@ const homeSchedule = [
 ];
 
 const dailyRecords = [
-  { title: "本月餐點", text: "每週菜單、過敏原與食材說明", href: "/parents#meals", image: "/images/toys/cutouts/color-tablets.png" },
-  { title: "行事與消息", text: "活動、放假與招生公告", href: "/parents#calendar", image: "/images/toys/cutouts/jigsaw.png" },
-  { title: "認識老師", text: "照片、資格、年資與教學專長", href: "/about#team", image: "/images/toys/cutouts/pink-tower.png" },
-  { title: "成長相簿", text: "已公開的畢業影像紀錄", href: "/campus#alumni", image: "/images/toys/cutouts/rainbow.png" },
+  { title: "餐點輪流表", text: "已公開前 5 日預覽；當日菜單與過敏原請洽園方", status: "已有餐點預覽", href: "/parents#meals", image: "/images/toys/cutouts/color-tablets.png" },
+  { title: "行事與消息", text: "115 上學期參考；最新安排請依園方通知", status: "已有學期參考", href: "/parents#calendar", image: "/images/toys/cutouts/jigsaw.png" },
+  { title: "認識老師", text: "照片、資格、年資與教學專長", status: "待補資料", href: "/about#team", image: "/images/toys/cutouts/pink-tower.png" },
+  { title: "成長相簿", text: "已公開的畢業影像紀錄", status: "已有畢業紀錄", href: "/campus#alumni", image: "/images/toys/cutouts/rainbow.png" },
 ].filter((record) => record.href !== "/about#team" || schoolContentVisibility.teacherProfiles);
 
 export const metadata = pageMetadata("/", "三重幼兒園・安親課後照顧", "新北市三重區華兒園精緻幼兒園，位於三和路二段75號2樓。了解幼幼班至大班、國小課後照顧、園所環境與招生參觀方式，來電或透過 LINE 確認最新名額與費用。");
@@ -61,7 +72,7 @@ export default function Home() {
             <p className="hero-place">三重・華兒園精緻幼兒園</p>
             <h1>好好玩<br /><span>慢慢長</span></h1>
             <p className="hero-intro">把每一天，過成充滿發現的小冒險。</p>
-            <SentenceText className="hero-lead" text="兩歲專班、幼兒園、國小課後照顧。日程、環境、費用，一頁看清楚。" />
+            <SentenceText className="hero-lead" text="兩歲專班、幼兒園、國小課後照顧。先看日程與環境，再向園方確認最新費用與名額。" />
             <div className="button-row">
               <Link className="button" href="/admissions#visit-form">一起來看看華兒園 <span aria-hidden="true">↗</span></Link>
               <Link className="text-link" href="/preschool">認識幼兒園 <span aria-hidden="true">→</span></Link>
@@ -77,30 +88,30 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionNav items={[{ href: "#choose-path", label: "班別與服務" }, { href: "#learning-themes", label: "探索與學習" }, { href: "#home-rhythm", label: "一日作息" }, { href: "#parent-questions", label: "家長常問" }]} />
+      <SectionNav items={[{ href: "#choose-path", label: "依需求找資訊" }, { href: "#learning-themes", label: "探索與學習" }, { href: "#home-rhythm", label: "一日作息" }, { href: "#parent-questions", label: "家長常問" }]} />
+
+      <section className="section services-section" id="choose-path">
+        <div className="container">
+          <SectionHeading eyebrow="FIND YOUR WAY" title="找到適合的陪伴｜也找到需要的資訊" description="正在選幼兒園、尋找課後照顧，或已是在園家長，從自己的需求開始。" />
+          <div className="path-grid family-paths">
+            {paths.map((path) => (
+              <Link className={`path-card path-${path.color}`} href={path.href} key={path.href}>
+                <Image className="path-material" src={`/images/toys/cutouts/${path.image}.png`} alt="" width={156} height={156} />
+                <span className="path-label">{path.labelText}</span>
+                <h3>{path.title}</h3>
+                <SentenceText text={path.text} />
+                <span className="path-link">{path.action}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="fact-strip" aria-label="園所基本資料">
         <div className="container fact-grid">
           {schoolFacts.map((fact) => (
             <div key={fact.label}><span>{fact.label}</span><strong>{fact.value}</strong></div>
           ))}
-        </div>
-      </section>
-
-      <section className="section services-section" id="choose-path">
-        <div className="container">
-          <SectionHeading eyebrow="TWO PATHS, ONE CARE" title="每個階段｜都有剛剛好的陪伴" description="家有幼兒，或需要國小課後照顧，都能直接找到合適資訊。" />
-          <div className="path-grid">
-            {paths.map((path) => (
-              <Link className={`path-card path-${path.color}`} href={path.href} key={path.href}>
-                <Image className="path-material" src={path.color === "sage" ? "/images/toys/cutouts/pink-tower.png" : "/images/toys/cutouts/brown-stair.png"} alt="" width={156} height={156} />
-                <span className="path-label">{path.color === "sage" ? "幼幼班・小班・中班・大班" : "國小階段的放學時光"}</span>
-                <h3>{path.title}</h3>
-                <SentenceText text={path.text} />
-                <span className="path-link">完整了解 <b aria-hidden="true">↗</b></span>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -178,7 +189,7 @@ export default function Home() {
                 </span>
                 <h3>{record.title}</h3>
                 <p>{record.text}</p>
-                <StatusBadge />
+                <StatusBadge>{record.status}</StatusBadge>
               </Link>
             ))}
           </div>

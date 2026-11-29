@@ -1,5 +1,10 @@
 # AI-README｜華兒園精緻幼兒園官方網站交接文件
 
+## 2026-11-29 家長動線與參觀流程接續
+
+接續既有 PR #6 並合入最新 main `eddcd19`。首頁三種家長入口、家長專區資料狀態與聯絡出口、服務對應參觀連結、表單返回保留與真實複製狀態已實作。設計比較、來源、測試與限制見 [本輪交接](docs/design/2026-11-29-family-journey.md)。費用／名額與隱藏師資／影像規則保留。最終 CI／合併／部署與延後正式連線證據寫在 [PR #6](https://github.com/Campcool/blossomkids/pull/6)，未完成不預稱成功；歷史待審狀態以本輪證據為準。恢復後先讀本摘要與 PR 最終狀態，勿全文重跑已完成檢查。
+
+
 ## 2026-11-27 搜尋曝光優化（本輪）
 
 各頁canonical及本地搜尋／分享資訊。8個公開路由使用共用metadata helper，各頁獨立canonical、title、description、og:url／title／description、Twitter資訊；首頁不在root layout設定canonical，避免子頁被合併首頁。Preschool補穩定#school；依規則重產Iansui字型子集。保留未補師資／照片隱藏及所有招生資料邊界。
@@ -8,6 +13,14 @@
 
 
 > 本倉庫的完整交接文件是 `README.md`（Codex × Claude × Manus 共同維護的 AI-readme）。本檔案是**供 AI 快速定位的索引與最新狀態快照**：接手者讀完本檔後，應完整閱讀 `README.md` 再動手。
+
+## 2026-10-27 預約參觀服務卡片（Codex）
+
+- 使用者看過原始／提案實際對比後回覆「繼續」，本輪僅處理華兒園該稿。
+- 四個既有服務改為表單頂部原生單選卡，保留未預選／必填、原值與訊息整理及LINE／電話／簡訊。
+- Uiverse片段改作，樣式限縮並沿用品牌；通知見 public/licenses/uiverse-visit-service-cards.txt。
+- 設計及驗證方法見 [本輪交付紀錄](docs/design/2026-10-27-visit-service-cards.md)。瀏覽器新增原值、鍵盤、焦點與手機欄寬檢查，仍驗真正out/；狀態以PR／Actions為準。
+- 不變更未補內容的隱藏策略、園所事實或部署／DNS。真機及正式營運成效未驗。
 
 ## 2026-10-17 未補師資與照片先隱藏（業主最新指示）
 

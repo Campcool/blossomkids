@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     default: `${site.shortName}精緻幼兒園｜三重幼兒園・安親課後`,
     template: `%s｜${site.shortName}`,
   },
-  description: "新北市三重區華兒園精緻幼兒園，提供兩歲專班、幼兒園與國小課後照顧。日程、環境、費用與招生參觀資訊，一頁看清楚。",
+  description: "新北市三重區華兒園精緻幼兒園，提供兩歲專班、幼兒園與國小課後照顧。先看日程與環境，再向園方確認最新費用、名額與參觀安排。",
   icons: {
     icon: [{ url: "/favicon-tangram-bird-v3.png?v=3", type: "image/png", sizes: "any" }],
     shortcut: "/favicon-tangram-bird-v3.png?v=3",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "華兒園｜好好玩 慢慢長",
-    description: "兩歲專班、幼兒園、國小課後照顧。日程、環境、費用，一頁看清楚。",
+    description: "兩歲專班、幼兒園、國小課後照顧。先看日程與環境，再確認最新費用與名額。",
     type: "website",
     locale: "zh_TW",
     images: [{ url: "/og-v3.jpg", width: 1200, height: 685, alt: "華兒園｜好好玩 慢慢長" }],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "華兒園｜好好玩 慢慢長",
-    description: "兩歲專班、幼兒園、國小課後照顧。日程、環境、費用，一頁看清楚。",
+    description: "兩歲專班、幼兒園、國小課後照顧。先看日程與環境，再確認最新費用與名額。",
     images: ["/og-v3.jpg"],
   },
 };

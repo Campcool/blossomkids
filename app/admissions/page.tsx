@@ -47,6 +47,7 @@ export default function AdmissionsPage() {
               <div className="fee-card-head"><span>115 學年度資料狀態</span><StatusBadge>正式版本確認中</StatusBadge></div>
               <strong>以現場詢問為主</strong>
               <p>園方已提供暫行收費資料，但部分合計仍需確認。為避免家長依未定金額安排預算，網站暫不刊登精確數字；實際金額請以現場詢問及園方最新正式文件為準。</p>
+              <div className="family-fee-actions"><a className="text-link" href="#visit-form">整理費用與參觀問題</a><a className="text-link" href={site.phoneHref}>直接致電確認費用</a></div>
               <dl><div><dt>學期收費</dt><dd>學費</dd></div><div><dt>每月收費</dt><dd>雜費</dd></div><div><dt>代辦項目</dt><dd>材料・活動・午餐・點心</dd></div><div><dt>入學用品</dt><dd>依班別與實際需求</dd></div><div><dt>延托／課後照顧</dt><dd>另向園方確認</dd></div><div><dt>退費辦法</dt><dd>依正式公告辦理</dd></div></dl>
             </div>
           </div>

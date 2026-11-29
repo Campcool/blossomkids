@@ -35,7 +35,7 @@ test("renders the complete preschool homepage", async () => {
   assert.match(html, /課後照顧核定<\/span><strong>13 人/);
   assert.match(html, /從生活照顧的設備實拍，到已公開的畢業紀錄，認識華兒園的日常。/);
   assert.match(html, /收退費及安全資訊，逐項核對、清楚公開。/);
-  assert.match(html, /兩歲專班、幼兒園、國小課後照顧。<\/span><span>日程、環境、費用，一頁看清楚。/);
+  assert.match(html, /兩歲專班、幼兒園、國小課後照顧。<\/span><span>先看日程與環境，再向園方確認最新費用與名額。/);
   assert.match(html, /toys\/cutouts\/pink-tower\.png/);
   assert.match(html, /HUAERYUAN · DAILY NOTE/);
   assert.match(html, /og-v3\.jpg/);
