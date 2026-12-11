@@ -55,7 +55,7 @@ const homeSchedule = [
 ];
 
 const dailyRecords = [
-  { title: "餐點輪流表", text: "已公開前 5 日預覽；當日菜單與過敏原請洽園方", status: "已有餐點預覽", href: "/parents#meals", image: "/images/toys/cutouts/color-tablets.png" },
+  { title: "餐點輪流表", text: "參考菜單前 5 日預覽；當月菜單以園所現場公告為準", status: "參考菜單", href: "/parents#meals", image: "/images/toys/cutouts/color-tablets.png" },
   { title: "行事與消息", text: "115 上學期參考；最新安排請依園方通知", status: "已有學期參考", href: "/parents#calendar", image: "/images/toys/cutouts/jigsaw.png" },
   { title: "認識老師", text: "照片、資格、年資與教學專長", status: "待補資料", href: "/about#team", image: "/images/toys/cutouts/pink-tower.png" },
   { title: "成長相簿", text: "已公開的畢業影像紀錄", status: "已有畢業紀錄", href: "/campus#alumni", image: "/images/toys/cutouts/rainbow.png" },
@@ -170,7 +170,7 @@ export default function Home() {
           <div className="photo-grid photo-grid-single">
             <figure className="home-campus-real">
               <Image src="/images/graduation-30-masked.jpg" alt="華兒園第30屆畢業典禮校園紀錄" fill unoptimized sizes="(max-width: 780px) calc(100vw - 36px), 760px" />
-              <figcaption className="media-caption">第 30 屆畢業典禮紀錄</figcaption>
+              <figcaption className="media-caption">第 30 屆畢業典禮紀錄・學年度與屆數說明待園方確認</figcaption>
             </figure>
           </div>
           <div className="section-link"><Link className="text-link" href="/campus">查看校園環境與安全資訊 <span aria-hidden="true">→</span></Link></div>
@@ -223,7 +223,13 @@ export default function Home() {
             <details><summary>目前可以預約參觀嗎？</summary><p>可以。歡迎來電預約，或使用線上表單整理需求後，加園長 LINE 傳送，也可用簡訊聯絡。</p></details>
             <details><summary>幼兒園招收哪些年齡？</summary><p>幼幼班、小班、中班與大班的名額、出生年月對照，將依每學年度核定招生簡章補上。</p></details>
             <details><summary>安親班有提供接送嗎？</summary><p>接送學校、方式與範圍待園方確認；確認後會連同交接流程與費用公開。</p></details>
-            <details><summary>收費與退費怎麼計算？</summary><p>115 學年度資料仍在確認正式版本，網站不先刊登未定金額；實際金額以現場詢問為主，歡迎來電或加園長 LINE 索取園方最新版收退費說明。</p></details>
+            <details><summary>收費與退費怎麼計算？</summary><p>收費金額待園方確認，請來電詢問。115 學年度資料仍在確認正式版本，網站不先刊登未定金額；實際金額以現場詢問為主，歡迎來電或加園長 LINE 索取園方最新版收退費說明。</p></details>
+            <details><summary>華兒園在哪裡？</summary><p>華兒園位於新北市三重區三和路二段75號2樓，三和夜市口旁。招生電話 (02) 2976-1536。</p></details>
+            <details><summary>幾點入園、幾點離園？</summary><p>平日 07:30 入園與早餐，16:30 整理與離園。完整一日作息請看幼兒園頁面，課程活動會依孩子的學習興趣彈性調整。</p></details>
+            <details><summary>有延托嗎？延托到幾點？</summary><p>18:30 後為延托時段。延托費用與申請方式待園方確認，請來電詢問。</p></details>
+            <details><summary>幼兒園核定招收多少人？</summary><p>幼兒園核定 48 人，課後照顧核定 13 人。目前各班名額與候補狀態待園方確認，請來電詢問。</p></details>
+            <details><summary>怎麼預約參觀？</summary><p>可以來電 (02) 2976-1536 預約，或使用線上表單整理需求後，加園長 LINE 傳送，也可用簡訊聯絡。表單只整理訊息，不會自動上傳或儲存資料。</p></details>
+            <details><summary>菜單在哪裡看？</summary><p>家長專區有歷史資料整理的參考菜單。當月菜單以園所現場公告為準，過敏原請另向園方確認。</p></details>
           </div>
         </div>
       </section>

@@ -64,7 +64,7 @@ export default function AdmissionsPage() {
             </div>
             <div className="fee-review-note">
               <strong>補助資格與撥付方式</strong>
-              <p>育兒津貼與 5 歲就學補助的資格、金額與撥付方式以政府最新公告為準；實際每月負擔歡迎來電或到園洽詢試算。</p>
+              <p>育兒津貼與 5 歲就學補助的資格、金額與撥付方式依政府最新公告為準（本頁整理日期：2026-12-11）；實際每月負擔歡迎來電或到園洽詢試算。</p>
               <a href="https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/1edab400-96b1-479d-919d-8ee14340fd26" target="_blank" rel="noreferrer">查看行政院 0–6 歲政策說明 ↗</a>
             </div>
           </div>

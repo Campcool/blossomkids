@@ -72,7 +72,7 @@ export default function CampusPage() {
             <div className="yearbook-grid yearbook-grid-single">
               <figure className="yearbook-real-photo">
                 <Image src="/images/graduation-30-masked.jpg" alt="華兒園第30屆畢業典禮合照" fill unoptimized sizes="(max-width: 780px) calc(100vw - 30px), 34vw" />
-                <figcaption className="media-caption media-caption-stacked"><strong>第 30 屆畢業典禮</strong><span>學年度與活動日期待補</span></figcaption>
+                <figcaption className="media-caption media-caption-stacked"><strong>第 30 屆畢業典禮</strong><span>學年度、活動日期與屆數說明待園方確認</span></figcaption>
               </figure>
             </div>
           </div>

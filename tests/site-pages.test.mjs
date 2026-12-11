@@ -58,7 +58,7 @@ test("homepage carries ld+json structured data", async () => {
 });
 
 // ── sitemap / robots 靜態產出存在（GitHub Pages 直接提供 out/）───
-for (const file of ["sitemap.xml", "robots.txt"]) {
+for (const file of ["sitemap.xml", "robots.txt", "llms.txt"]) {
   test(`${file} produced by build`, async () => {
     await stat(outPath(file));
   });
@@ -88,4 +88,27 @@ test("public pages omit pending photo and teacher placeholders but keep supplied
   for (const filename of ["bedding-storage.png", "stainless-tableware.jpg", "kitchen-screen-door.jpg", "boiled-drinking-water.png", "wash-area.png", "toilet-partitions.png", "graduation-30-masked.jpg"]) {
     assert.ok(campus.includes(filename), `keep supplied photo: ${filename}`);
   }
+});
+
+test("llms.txt lists confirmed facts and pending items honestly", async () => {
+  const text = await readFile(outPath("llms.txt"), "utf-8");
+  assert.match(text, /新北市私立華兒園精緻幼兒園/);
+  assert.match(text, /新北市三重區三和路二段75號2樓/);
+  assert.match(text, /\(02\) 2976-1536/);
+  assert.match(text, /幼兒園48人/);
+  assert.match(text, /最後更新日期：2026-12-11/);
+  assert.match(text, /收費與退費金額：待園方確認/);
+  assert.match(text, /當月菜單以園所現場公告為準/);
+});
+
+test("homepage FAQ and parents reference menu are explicit", async () => {
+  const home = await (await render("/")).text();
+  assert.match(home, /華兒園在哪裡？/);
+  assert.match(home, /有延托嗎？延托到幾點？/);
+  assert.match(home, /學年度與屆數說明待園方確認/);
+  const parents = await (await render("/parents")).text();
+  assert.match(parents, /參考菜單，當月菜單以園所現場公告為準/);
+  const afterSchool = await (await render("/after-school")).text();
+  assert.match(afterSchool, /國小課後照顧/);
+  assert.doesNotMatch(afterSchool, /放學有人接/);
 });
