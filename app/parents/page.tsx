@@ -25,7 +25,7 @@ export default function ParentsPage() {
           <div className="container">
             <SectionHeading eyebrow="LATEST UPDATES" title="學期消息｜先看適用日期" description="以下為已取得的 115 上學期參考；當月活動、放假及異動，請依園方最新通知。" />
             <div className="notice-grid">
-              <article className="notice-feature"><span>開學資訊</span><time dateTime="2026-08-03">2026.08.03</time><h3>115 學年度上學期開學</h3><p>8 月 3 日為註冊及開學日；最新名額與參觀安排請直接洽詢園方。</p><StatusBadge>115 上學期</StatusBadge></article>
+              <article className="notice-feature"><span>開學資訊</span><time dateTime="2026-08-03">2026.08.03</time><h3>115 學年度上學期開學</h3><p>此為 115 學年度上學期歷史資訊，適用學期為 115 上學期；最新名額、日期與參觀安排請直接洽詢園方。</p><StatusBadge>115 上學期・歷史資訊</StatusBadge></article>
               <article><span>健康照顧</span><time dateTime="2026-08-25">2026.08.25</time><h3>發展檢測與視力檢查</h3><p>期初身高體重、幼兒發展檢測與視力檢查依行事曆安排。</p><StatusBadge>行事曆已取得</StatusBadge></article>
               <article><span>寢具清潔</span><time>每月公告</time><h3>棉被清洗日</h3><p>原則上約每兩週安排一次，實際日期請依園方當月通知準備。</p><StatusBadge>家長請留意通知</StatusBadge></article>
             </div>
@@ -34,20 +34,20 @@ export default function ParentsPage() {
 
         <section className="section meal-page toy-section toy-tablets" id="meals">
           <div className="container">
-            <SectionHeading eyebrow="MONTHLY MENU" title="餐點輪流表｜先看五日預覽" description="已公開上午點心、午餐與下午點心的前五日輪流表；不是本週或今日菜單，過敏原與安親供餐請另向園方確認。" />
+            <SectionHeading eyebrow="REFERENCE MENU" title="參考菜單｜先看五日預覽" description="以下為歷史資料整理的參考菜單，不是本週或今日菜單。當月菜單以園所現場公告為準，過敏原與安親供餐請另向園方確認。" />
             <div className="monthly-menu">
-              <div className="menu-controls"><span>上午點心</span><strong>115 學年度餐點輪流表・前 5 日預覽</strong><span>下午點心</span></div>
+              <div className="menu-controls"><span>上午點心</span><strong>參考菜單・前 5 日預覽（歷史資料）</strong><span>下午點心</span></div>
               <p id="menu-scroll-hint" className="family-help">窄螢幕可左右捲動查看完整餐點。</p>
               <div className="menu-table-scroll" role="region" aria-label="五日餐點輪流表" aria-describedby="menu-scroll-hint" tabIndex={0}>
                 <table className="menu-preview">
-                  <caption className="sr-only">115 學年度餐點輪流表，前五日預覽，非日期菜單</caption>
+                  <caption className="sr-only">參考菜單，前五日預覽，非日期菜單，當月菜單以園所現場公告為準</caption>
                   <thead><tr><th scope="col">輪流日</th><th scope="col">上午點心</th><th scope="col">午餐</th><th scope="col">下午點心</th></tr></thead>
                   <tbody>
                     {menuPreview.map((meal) => <tr key={meal.day}><th scope="row">{meal.day}</th><td>{meal.morning}</td><td>{meal.lunch}</td><td>{meal.afternoon}</td></tr>)}
                   </tbody>
                 </table>
               </div>
-              <div className="menu-meta"><span>每日午餐含水果</span><span>肉類採用國產豬、牛肉</span><span>完整 23 日輪流表待正式版本確認</span></div>
+              <div className="menu-meta"><span>參考菜單，當月菜單以園所現場公告為準</span><span>每日午餐含水果</span><span>肉類採用國產豬、牛肉</span><span>完整輪流表待正式版本確認</span></div>
             </div>
           </div>
         </section>

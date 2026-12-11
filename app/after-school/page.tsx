@@ -9,21 +9,21 @@ import { StatusBadge } from "@/components/status-badge";
 export const metadata = pageMetadata("/after-school", "三重安親班・國小課後照顧", "了解三重華兒園國小課後照顧的接送、作業、餐點與活動安排。服務年級、時間與費用請先來電確認，再安排參觀。");
 
 const serviceItems = [
-  ["安心交接", "接送學校、方式、點名與未到班通知，逐項說明。"],
-  ["作業陪伴", "說清楚作業檢查、訂正與閱讀安排，讓家長掌握進度。"],
-  ["生活照顧", "點心、晚餐、休息、託藥與臨時狀況，都有固定流程。"],
-  ["多元活動", "才藝、主題、戶外與自由活動，會公布實際時段與比例。"],
+  ["交接確認", "接送學校、方式、點名與未到班通知，待園方確認後說明。"],
+  ["作業陪伴", "作業檢查、訂正與閱讀安排，待園方確認後公開。"],
+  ["生活照顧", "點心、晚餐、休息與託藥流程，待園方確認後公開。"],
+  ["多元活動", "才藝、主題與自由活動時段，待園方確認後公布。"],
 ];
 
 export default function AfterSchoolPage() {
   return (
     <>
-      <PageHero eyebrow="AFTER SCHOOL · ELEMENTARY" title="放學有人接｜課後有人陪" description="從放學接送、點名，到作業、點心、活動和接回時間，每一步都說清楚。" note="正式立案名稱、招收年級與服務內容，將依園方證照確認。" action={{ href: visitHref("after-school"), label: "整理參觀需求" }} />
+      <PageHero eyebrow="AFTER SCHOOL · ELEMENTARY" title="國小課後照顧｜流程逐項確認中" description="接送、作業、點心與活動安排，確認後逐項公開；尚未確認的內容不先承諾。" note="接送學校、方式、招收年級與服務內容待園方確認，請先來電詢問。" action={{ href: visitHref("after-school"), label: "整理參觀需求" }} />
       <SectionNav items={[{ href: "#care", label: "照顧重點" }, { href: "#after-rhythm", label: "課後節奏" }, { href: "#programs", label: "服務內容" }, { href: "#handoff", label: "接送交接" }]} />
       <div id="page-content">
         <section className="section after-priorities toy-section toy-stair" id="care">
           <div className="container">
-            <SectionHeading eyebrow="WHAT WE CARE ABOUT" title="接送、作業、餐點、活動" description="四件事逐項公開，家長不用猜。" />
+            <SectionHeading eyebrow="WHAT WE CARE ABOUT" title="接送、作業、餐點、活動" description="四件事逐項確認後公開；目前流程待園方確認。" />
             <div className="feature-grid">
               {serviceItems.map(([title, text], i) => <article key={title}><span>0{i + 1}</span><h3>{title}</h3><p>{text}</p><StatusBadge>流程待園方確認</StatusBadge></article>)}
             </div>
@@ -32,7 +32,7 @@ export default function AfterSchoolPage() {
 
         <section className="section after-schedule toy-section toy-beads" id="after-rhythm">
           <div className="container content-split">
-            <div><p className="eyebrow">AFTER-SCHOOL RHYTHM</p><h2>先安頓身心<br />再從容完成</h2><p className="large-copy">從接到孩子、點心緩衝、完成作業到家長接回，按時間排列。</p></div>
+            <div><p className="eyebrow">AFTER-SCHOOL RHYTHM</p><h2>課後節奏<br />確認後公開</h2><p className="large-copy">以下為待確認的流程項目，實際接送、供餐與接回時間請先來電詢問。</p></div>
             <div className="vertical-timeline">
               <div><time>放學</time><h3>接送與點名</h3><p>接送學校、方式與安全交接待補。</p></div>
               <div><time>抵達後</time><h3>點心與緩衝</h3><p>先安頓身心，再進入課後任務。</p></div>
@@ -59,7 +59,7 @@ export default function AfterSchoolPage() {
 
         <section className="section handoff-section toy-section toy-jigsaw" id="handoff">
           <div className="container info-grid compact-info">
-            <div><p className="eyebrow">SAFETY HANDOFF</p><h2>交接有流程<br />接送更安心</h2><p>公開接送方式、點名通知、代理接送人與最晚接回時間。</p></div>
+            <div><p className="eyebrow">SAFETY HANDOFF</p><h2>交接流程<br />待園方確認</h2><p>接送方式、點名通知、代理接送人與最晚接回時間，確認後公開。</p></div>
             <dl className="public-preview"><div><dt>專用車輛</dt><dd>公開索引顯示 0 輛</dd></div><div><dt>接送學校</dt><dd><StatusBadge /></dd></div><div><dt>點名通知</dt><dd><StatusBadge /></dd></div><div><dt>最晚接回</dt><dd><StatusBadge /></dd></div></dl>
           </div>
         </section>
