@@ -6,7 +6,7 @@ export function pageMetadata(path: string, title: string, description: string): 
   const url = `https://blossomkids.tw${path}`;
   const fullTitle = `${title}｜華兒園`;
   return {
-    title,
+    title: path === "/" ? { absolute: fullTitle } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

@@ -112,3 +112,26 @@ test("homepage FAQ and parents reference menu are explicit", async () => {
   assert.match(afterSchool, /國小課後照顧/);
   assert.doesNotMatch(afterSchool, /放學有人接/);
 });
+
+test("local search landing pages have branded titles and matching visible headings", async () => {
+  const checks = [
+    ["/", "三重幼兒園・兩歲專班・國小課後照顧｜華兒園", /<h1>三重<br\s*\/?><span>幼兒園<\/span><\/h1>/],
+    ["/preschool", "三重幼兒園課程・幼幼班至大班｜華兒園", /<h1><span[^>]*>幼兒園課程<\/span><span[^>]*>幼幼班到大班<\/span><\/h1>/],
+    ["/admissions", "三重幼兒園招生・預約參觀｜華兒園", /<h1><span[^>]*>幼兒園招生<\/span><span[^>]*>預約參觀<\/span><\/h1>/],
+  ];
+  for (const [route, title, heading] of checks) {
+    const html = await (await render(route)).text();
+    assert.ok(html.includes(`<title>${title}</title>`), route);
+    assert.ok(html.includes(`property="og:title" content="${title}"`), route);
+    assert.match(html, heading, route);
+    assert.match(html, /名額.{0,100}(費用|向園方確認)|費用.{0,100}名額/, route);
+    assert.match(html, /三和路二段75號2樓/, route);
+  }
+  const home = (await (await render("/")).text()).replace(/<script\b[\s\S]*?<\/script>/gi, "");
+  const faq = home.match(/<section[^>]*id="parent-questions"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(faq, /href="\/admissions#eligibility"/);
+  assert.match(faq, /href="\/admissions#fees"/);
+  assert.match(faq, /href="\/preschool#daily-rhythm"/);
+  assert.match(faq, /href="https:\/\/maps\.google\.com\//);
+  assert.match(faq, /href="tel:\+886229761536"/);
+});
