@@ -61,7 +61,7 @@ const dailyRecords = [
   { title: "成長相簿", text: "已公開的畢業影像紀錄", status: "已有畢業紀錄", href: "/campus#alumni", image: "/images/toys/cutouts/rainbow.png" },
 ].filter((record) => record.href !== "/about#team" || schoolContentVisibility.teacherProfiles);
 
-export const metadata = pageMetadata("/", "三重幼兒園・安親課後照顧", "新北市三重區華兒園精緻幼兒園，位於三和路二段75號2樓。了解幼幼班至大班、國小課後照顧、園所環境與招生參觀方式，來電或透過 LINE 確認最新名額與費用。");
+export const metadata = pageMetadata("/", "三重幼兒園・兩歲專班・國小課後照顧", "華兒園精緻幼兒園位於新北市三重區三和路二段75號2樓（三和夜市口旁）。查看幼幼班至大班的課程、作息、校園環境與參觀流程；最新招生名額及費用請向園方確認。");
 
 export default function Home() {
   return (
@@ -70,11 +70,11 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="hero-place">三重・華兒園精緻幼兒園</p>
-            <h1>好好玩<br /><span>慢慢長</span></h1>
-            <p className="hero-intro">把每一天，過成充滿發現的小冒險。</p>
+            <h1>三重<br /><span>幼兒園</span></h1>
+            <p className="hero-intro">好好玩，慢慢長。把每一天，過成充滿發現的小冒險。</p>
             <SentenceText className="hero-lead" text="兩歲專班、幼兒園、國小課後照顧。先看日程與環境，再向園方確認最新費用與名額。" />
             <div className="button-row">
-              <Link className="button" href="/admissions#visit-form">一起來看看華兒園 <span aria-hidden="true">↗</span></Link>
+              <Link className="button" href="/admissions#visit-form">預約參觀華兒園 <span aria-hidden="true">↗</span></Link>
               <Link className="text-link" href="/preschool">認識幼兒園 <span aria-hidden="true">→</span></Link>
             </div>
             <a className="hero-location" href={site.mapsHref} target="_blank" rel="noreferrer"><span className="location-pin" aria-hidden="true" />{site.locationLandmark}・{site.address}</a>
@@ -221,11 +221,11 @@ export default function Home() {
           <div><p className="eyebrow">QUICK ANSWERS</p><h2>常見問題</h2></div>
           <div className="faq-list">
             <details><summary>目前可以預約參觀嗎？</summary><p>可以。歡迎來電預約，或使用線上表單整理需求後，加園長 LINE 傳送，也可用簡訊聯絡。</p></details>
-            <details><summary>幼兒園招收哪些年齡？</summary><p>幼幼班、小班、中班與大班的名額、出生年月對照，將依每學年度核定招生簡章補上。</p></details>
+            <details><summary>幼兒園招收哪些年齡？</summary><p>幼幼班、小班、中班與大班的名額、出生年月對照，將依每學年度核定招生簡章補上。先看 <Link className="text-link" href="/admissions#eligibility">班別與名額確認事項</Link>。</p></details>
             <details><summary>安親班有提供接送嗎？</summary><p>接送學校、方式與範圍待園方確認；確認後會連同交接流程與費用公開。</p></details>
-            <details><summary>收費與退費怎麼計算？</summary><p>收費金額待園方確認，請來電詢問。115 學年度資料仍在確認正式版本，網站不先刊登未定金額；實際金額以現場詢問為主，歡迎來電或加園長 LINE 索取園方最新版收退費說明。</p></details>
-            <details><summary>華兒園在哪裡？</summary><p>華兒園位於新北市三重區三和路二段75號2樓，三和夜市口旁。招生電話 (02) 2976-1536。</p></details>
-            <details><summary>幾點入園、幾點離園？</summary><p>平日 07:30 入園與早餐，16:30 整理與離園。完整一日作息請看幼兒園頁面，課程活動會依孩子的學習興趣彈性調整。</p></details>
+            <details><summary>收費與退費怎麼計算？</summary><p>收費金額待園方確認，請來電詢問。115 學年度資料仍在確認正式版本，網站不先刊登未定金額；實際金額以現場詢問為主，歡迎來電或加園長 LINE 索取園方最新版收退費說明。先看 <Link className="text-link" href="/admissions#fees">費用項目與補助確認事項</Link>。</p></details>
+            <details><summary>華兒園在哪裡？</summary><p>華兒園位於{site.address}，{site.locationLandmark}。到園前可先 <a className="text-link" href={site.mapsHref} target="_blank" rel="noreferrer">查看地圖</a>，或致電 <a className="text-link" href={site.phoneHref}>{site.phoneDisplay}</a> 確認參觀時間。</p></details>
+            <details><summary>幾點入園、幾點離園？</summary><p>平日 07:30 入園與早餐，16:30 整理與離園。完整安排請看 <Link className="text-link" href="/preschool#daily-rhythm">幼兒園一日作息</Link>，課程活動會依孩子的學習興趣彈性調整。</p></details>
             <details><summary>有延托嗎？延托到幾點？</summary><p>18:30 後為延托時段。延托費用與申請方式待園方確認，請來電詢問。</p></details>
             <details><summary>幼兒園核定招收多少人？</summary><p>幼兒園核定 48 人，課後照顧核定 13 人。目前各班名額與候補狀態待園方確認，請來電詢問。</p></details>
             <details><summary>怎麼預約參觀？</summary><p>可以來電 (02) 2976-1536 預約，或使用線上表單整理需求後，加園長 LINE 傳送，也可用簡訊聯絡。表單只整理訊息，不會自動上傳或儲存資料。</p></details>

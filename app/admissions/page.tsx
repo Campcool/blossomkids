@@ -6,12 +6,12 @@ import { StatusBadge } from "@/components/status-badge";
 import { VisitForm } from "@/components/visit-form";
 import { site } from "@/lib/site-data";
 
-export const metadata = pageMetadata("/admissions", "三重幼兒園招生・預約參觀", "三重華兒園招生參觀資訊：年齡、入園流程、費用確認、補助與退費說明。先整理參觀需求，再以 LINE 或電話向園方確認名額與時間。");
+export const metadata = pageMetadata("/admissions", "三重幼兒園招生・預約參觀", "想參觀三重華兒園？先看幼兒園班別、招生流程、費用項目、補助與退費資訊。地址為三和路二段75號2樓；名額、費用及參觀時間請來電或加 LINE 確認。");
 
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero eyebrow="ADMISSIONS & VISIT" title="實際看看｜再做打算" description="華兒園誠摯邀請您帶小寶貝一同參觀；招生年齡、名額、費用與流程也集中在這一頁。" note="收費與名額依學年度公告為準；實際金額以現場詢問為主，歡迎來電或加園長 LINE 洽詢最新資訊。" />
+      <PageHero eyebrow="ADMISSIONS & VISIT" title="幼兒園招生｜預約參觀" description="華兒園誠摯邀請您帶小寶貝一同參觀；招生年齡、名額、費用與流程也集中在這一頁。" note="收費與名額依學年度公告為準；實際金額以現場詢問為主，歡迎來電或加園長 LINE 洽詢最新資訊。" />
       <SectionNav items={[{ href: "#visit-steps", label: "參觀流程" }, { href: "#eligibility", label: "班別名額" }, { href: "#fees", label: "費用補助" }, { href: "#visit-form", label: "預約參觀" }]} />
       <div id="page-content">
         <section className="section journey-section toy-section toy-stair" id="visit-steps">
